@@ -4,7 +4,7 @@
 
 <h1 align="center">
   <img src="images/icon.png" alt="" height="72"><br>
-  Usage Insights
+  Usage Meter
 </h1>
 
 <h3 align="center">在 Orca 中直观查看 Claude Code、Codex 和 OpenCode 的实际用量。</h3>
@@ -17,16 +17,16 @@
   <a href="#更多设备与目录">更多设备与目录</a> •
   <a href="#性能">性能</a> •
   <a href="#隐私">隐私</a> •
-  <a href="https://www.onorca.dev/plugins/Etherll/orca-usage-insights">插件页面</a>
+  <a href="https://github.com/WangDF-X/orca-usage-meter">GitHub 仓库</a>
 </p>
 
 <p align="center">
-  <img src="images/cover.png" alt="Orca 窗口中的 Usage Insights：token 总量、按提供商与设备拆分，以及每日趋势" width="900">
+  <img src="images/cover.png" alt="Orca 窗口中的 Usage Meter：token 总量、按提供商与设备拆分，以及每日趋势" width="900">
 </p>
 
 ## 安装
 
-可通过[插件页面](https://www.onorca.dev/plugins/Etherll/orca-usage-insights)安装，或在 Orca 中前往 **Settings → Plugins → Add plugin → From a Git URL** 并粘贴 `https://github.com/Etherll/orca-usage-insights`。由于插件需要读取本机文件，Orca 会先请求你的授权（详见下文[隐私](#隐私)）。
+在 Orca 中前往 **Settings → Plugins → Add plugin → From a Git URL**，粘贴 `https://github.com/WangDF-X/orca-usage-meter` 即可安装。由于插件需要读取本机文件，Orca 会先请求你的授权（详见下文[隐私](#隐私)）。
 
 安装后，可从右侧边栏的柱状图图标打开面板。状态栏也会显示今日 tokens；悬停可查看估算费用与缓存命中率，点击可显示或隐藏右侧边栏。
 
@@ -48,7 +48,7 @@
 
 每当 Agent 完成一轮对话后，数据会在几秒内自动更新，工作时无需手动刷新。
 
-默认时间范围为 **7d**，可在 **Settings → Plugins → Usage Insights** 中的 **Default range** 修改。**Today** 指本地时间从零点开始的当天，而非过去 24 小时。**Custom** 支持选择起止日期（本地时间，含首尾；单日请选择同一天）。无论如何切换时间范围，活跃度日历和连续天数始终保留完整历史。
+默认时间范围为 **7d**，可在 **Settings → Plugins → Usage Meter** 中的 **Default range** 修改。**Today** 指本地时间从零点开始的当天，而非过去 24 小时。**Custom** 支持选择起止日期（本地时间，含首尾；单日请选择同一天）。无论如何切换时间范围，活跃度日历和连续天数始终保留完整历史。
 
 通过**筛选**菜单可按条件过滤：仅统计在 Orca worktree 中运行的会话、指定提供商、指定一个或多个模型、指定设备，或排除缓存 tokens。关闭缓存 tokens 会将其从各项总计、占比与图表中移除，但缓存读写次数和费用仍按原始记录保留。模型筛选是固定列表，后续新出现的模型只有在选择**全部模型**时才会包含。
 
@@ -129,7 +129,7 @@ Antigravity CLI（`agy`）会从 `~/.gemini/antigravity-cli/conversations/` 只�
 
 点击来源条中的文件夹即可将其排除，再次点击即可重新计入。停用的目录在重启后依然保持停用，对应列表保存在设置的 **Turned-off transcript folders** 中；重新启用时无需重新扫描文件。
 
-你也可以在 **Settings → Plugins → Usage Insights** 中按行添加更多来源：
+你也可以在 **Settings → Plugins → Usage Meter** 中按行添加更多来源：
 
 **额外文件夹**（用于 WSL、第二个配置目录或旧备份）：
 
@@ -191,4 +191,4 @@ orca plugin dev load .          # 在 Orca 中加载调试
 
 ## 许可证
 
-MIT
+[MIT](LICENSE)。Usage Meter 基于 Etherll 的 [Usage Insights](https://github.com/Etherll/orca-usage-insights) 开发。

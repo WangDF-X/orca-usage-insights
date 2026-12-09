@@ -26,7 +26,7 @@ export function buildExplainPrompt(finding, { harnessLabel = 'Claude Code', plat
   const usd = Number(finding.usd) || 0;
   const lines = [
     EXPLAIN_MARKER,
-    `Help me cut wasted tokens in my ${harnessLabel} sessions. Usage Insights found this pattern:`,
+    `Help me cut wasted tokens in my ${harnessLabel} sessions. Usage Meter found this pattern:`,
     '',
     `Pattern: ${kind.title}`,
     `Project: ${JSON.stringify(String(finding.where?.project ?? ''))}`,

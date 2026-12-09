@@ -145,14 +145,14 @@ const rowOf = (rows, key) => rows.find((row) => row.key === key);
 const keysTicked = (rows) => rows.filter((row) => row.ticked).map((row) => row.key).sort();
 const written = (fs) => fs.ops.filter(([kind]) => ['writeFile', 'rename', 'unlink'].includes(kind));
 
-test('sync reads both sources with the usage-insights agent and no query string, and ticks what they agree on', async () => {
+test('sync reads both sources with the usage-meter agent and no query string, and ticks what they agree on', async () => {
   const { priceBook, fetch } = book();
   const result = await priceBook.sync([OPUS]);
   assert.match(result.diffId, /^[0-9a-f-]{36}$/);
   assert.deepEqual(fetch.calls.map((call) => call.url).sort(), [LITELLM_URL, MODELSDEV_URL].sort());
   for (const { init } of fetch.calls) {
     assert.equal(init.redirect, 'error');
-    assert.equal(init.headers['User-Agent'], 'usage-insights');
+    assert.equal(init.headers['User-Agent'], 'usage-meter');
   }
   assert.deepEqual(keysTicked(result.rows), [`${OPUS}.cacheRead`, `${OPUS}.cacheWrite.5m`, `${OPUS}.input`, `${OPUS}.output`]);
   assert.equal(rowOf(result.rows, `${OPUS}.cacheWrite.1h`).status, 'single');

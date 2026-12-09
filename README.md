@@ -4,7 +4,7 @@
 
 <h1 align="center">
   <img src="images/icon.png" alt="" height="72"><br>
-  Usage Insights
+  Usage Meter
 </h1>
 
 <h3 align="center">See how much Claude Code, Codex and OpenCode you actually use, inside Orca.</h3>
@@ -17,16 +17,16 @@
   <a href="#more-machines-and-folders">More machines</a> •
   <a href="#speed">Speed</a> •
   <a href="#privacy">Privacy</a> •
-  <a href="https://www.onorca.dev/plugins/Etherll/orca-usage-insights">Plugin page</a>
+  <a href="https://github.com/WangDF-X/orca-usage-meter">GitHub repository</a>
 </p>
 
 <p align="center">
-  <img src="images/cover.png" alt="Usage Insights in an Orca window: token totals, a split by provider and machine, and a daily trend" width="900">
+  <img src="images/cover.png" alt="Usage Meter in an Orca window: token totals, a split by provider and machine, and a daily trend" width="900">
 </p>
 
 ## Install
 
-Install it from the [plugin page](https://www.onorca.dev/plugins/Etherll/orca-usage-insights), or in Orca go to **Settings → Plugins → Add plugin → From a Git URL** and paste `https://github.com/Etherll/orca-usage-insights`. Orca asks you to approve it first, because it reads files on your machine (more on that [below](#privacy)).
+In Orca, go to **Settings → Plugins → Add plugin → From a Git URL** and paste `https://github.com/WangDF-X/orca-usage-meter`. Orca asks you to approve it first because it reads files on your machine (more on that [below](#privacy)).
 
 Then open it from the bar chart icon in the right sidebar. The status bar shows today's tokens too; hover it for the cost and cache hit rate, or click it to show or hide the sidebar.
 
@@ -48,7 +48,7 @@ The panel reads your Claude Code and Codex transcripts, plus local OpenCode and 
 
 It updates a few seconds after an agent finishes a turn, so the numbers keep up while you work.
 
-**7d** is the default range; **Default range** in **Settings → Plugins → Usage Insights** changes it. **Today** is the current local day from midnight, not the last 24 hours. **Custom** takes a start and end date (both included, in local time; pick the same date twice for one day). The calendar and streak keep their full history whatever the range.
+**7d** is the default range; **Default range** in **Settings → Plugins → Usage Meter** changes it. **Today** is the current local day from midnight, not the last 24 hours. **Custom** takes a start and end date (both included, in local time; pick the same date twice for one day). The calendar and streak keep their full history whatever the range.
 
 One **Filters** menu narrows it down: only sessions that ran in an Orca worktree, one provider, one or more models, one machine, or no cache tokens. Turning cache tokens off takes them out of every total, share and chart; the cache read and write counts and the cost stay as recorded. A model selection is a fixed list, so a model that shows up later is only included under **All models**.
 
@@ -129,7 +129,7 @@ Histories from all of them are combined. A transcript that several accounts shar
 
 Click a folder there to leave it out, and click it again to count it again. A folder you turn off stays off after a restart; the list is in Settings as **Turned-off transcript folders**. Turning one back on doesn't read its files again.
 
-You can add more in **Settings → Plugins → Usage Insights**, one per line:
+You can add more in **Settings → Plugins → Usage Meter**, one per line:
 
 **Extra folders**, for a WSL install, a second config folder or an old backup:
 
@@ -191,4 +191,4 @@ There's also `scripts/preview.mjs` to render the panel with your own data in a b
 
 ## License
 
-MIT
+[MIT](LICENSE). Usage Meter is based on [Usage Insights](https://github.com/Etherll/orca-usage-insights) by Etherll.

@@ -13,8 +13,9 @@ import { buildExplainPrompt } from '../../src/core/breakdown/explain.mjs'
 import { providerLabel } from '../../src/core/provider-names.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
+const { name: pluginName } = JSON.parse(readFileSync(join(root, 'orca-plugin.json'), 'utf8'))
 const out = join(root, 'images')
-const work = join(tmpdir(), 'usage-insights-media')
+const work = join(tmpdir(), 'usage-meter-media')
 mkdirSync(out, { recursive: true })
 mkdirSync(work, { recursive: true })
 
@@ -126,7 +127,7 @@ function frame(name, panels, { width = 1600, height = 1000, title = '', subtitle
   const BAR = 36
   const logo = (h, invert) => (LOGO ? `<img src="${LOGO}" style="height:${h}px;${invert ? 'filter:invert(1);' : ''}" alt="">` : '')
   const items = panels.map((p) => `<div class="win ${(p.theme ? p.theme === 'dark' : dark) ? 'wd' : 'wl'}" style="width:${p.w}px">
-    <div class="bar"><span class="brand">${logo(13, !(p.theme ? p.theme === 'dark' : dark))}<b>Orca</b></span><span class="tab">Usage Insights</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="bar"><span class="brand">${logo(13, !(p.theme ? p.theme === 'dark' : dark))}<b>Orca</b></span><span class="tab">${pluginName}</span><span class="dots"><i></i><i></i><i></i></span></div>
     <iframe src="file://${p.file}" width="${p.w}" height="${p.h - BAR}" scrolling="no"></iframe></div>`).join('')
   const text = title ? `<div class="copy">${logo(30, !dark)}<h1>${title}</h1><p>${subtitle}</p><small>Reads Claude Code and Codex transcripts on this machine and on SSH hosts you add. Nothing is uploaded.</small></div>` : ''
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -162,7 +163,7 @@ li{display:flex;gap:12px;align-items:center}li::before{content:"";width:6px;heig
 
 const shots = []
 // Cover: title + the overview.
-shots.push(frame('cover', [{ file: demoPanel('cover', { actions: click('[data-range="30d"]') }), w: 1080, h: 900 }], { title: 'Usage Insights', subtitle: 'Token use and estimated API cost for your Claude Code and Codex sessions, by day, project, model and machine.' }))
+shots.push(frame('cover', [{ file: demoPanel('cover', { actions: click('[data-range="30d"]') }), w: 1080, h: 900 }], { title: pluginName, subtitle: 'Token use and estimated API cost for your Claude Code and Codex sessions, by day, project, model and machine.' }))
 // 1. Overview, wide.
 shots.push(frame('screenshot-overview', [{ file: demoPanel('overview', { actions: click('[data-range="30d"]') }), w: 1440, h: 880 }]))
 // 2. Cost view: daily cost and the breakdown.

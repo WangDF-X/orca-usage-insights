@@ -11,7 +11,7 @@ import { newestAsOf } from '../core/report.mjs';
 
 const LITELLM_URL = 'https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json';
 const MODELSDEV_URL = 'https://models.dev/api.json';
-const USER_AGENT = 'usage-insights';
+const USER_AGENT = 'usage-meter';
 const OVERLAY_FILE = 'price-overlay-v1.json';
 const OVERRIDES_FILE = 'price-overrides.json';
 const WRITE = 'cacheWrite.';

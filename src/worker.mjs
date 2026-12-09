@@ -45,7 +45,7 @@ let queue = Promise.resolve();
 export default function activate(orca) {
   const home = homeDir();
   const dir = cacheDir({ home });
-  orca.log(`Usage Insights: Node ${process.version}, zstd ${zstdAvailable() ? 'available' : 'unavailable'}, cache ${dir}`);
+  orca.log(`Usage Meter: Node ${process.version}, zstd ${zstdAvailable() ? 'available' : 'unavailable'}, cache ${dir}`);
   return replaceWorker(orca, () => createScanner({ home, cacheFile: join(dir, CACHE_FILE), legacyCacheFile: LEGACY_CACHE_FILES.map((file) => join(dir, file)) }), {
     home,
     sshCacheDir: dir,
@@ -95,7 +95,7 @@ export function startWorker(orca, scanner, {
   priceBook = createPriceBook({
     dir: priceDir,
     fetch: globalThis.fetch,
-    log: (message) => orca.log(`Usage Insights: ${message}`),
+    log: (message) => orca.log(`Usage Meter: ${message}`),
   }),
   makeDigestScanner = () => createDigestScanner({ cacheDir: sshCacheDir ? join(sshCacheDir, 'digests-v1') : null, home, platform, sharedPool: scanner.pool?.() ?? null }),
   breakdownWaitMs = BREAKDOWN_WAIT_MS,
@@ -228,7 +228,7 @@ export function startWorker(orca, scanner, {
         .then(
           (result) => (lastDigests = result),
           (error) => {
-            orca.log(`Usage Insights: breakdown scan failed: ${shortMessage(error)}`);
+            orca.log(`Usage Meter: breakdown scan failed: ${shortMessage(error)}`);
             return lastDigests ?? { digests: [], files: [] };
           },
         )
@@ -410,7 +410,7 @@ export function startWorker(orca, scanner, {
       lastSettings = settings;
       settingsFailing = false;
     } catch (error) {
-      if (!settingsFailing) orca.log(`Usage Insights: could not read settings, keeping the last ones: ${shortMessage(error)}`);
+      if (!settingsFailing) orca.log(`Usage Meter: could not read settings, keeping the last ones: ${shortMessage(error)}`);
       settingsFailing = true;
     }
     return {
@@ -472,7 +472,7 @@ export function startWorker(orca, scanner, {
   function warnOnce(message) {
     if (warned.has(message)) return;
     warned.add(message);
-    orca.log(`Usage Insights: ${message}`);
+    orca.log(`Usage Meter: ${message}`);
   }
 
   // One SSH source per listed host. A new host gets a source with its own cache file. A removed host
@@ -500,7 +500,7 @@ export function startWorker(orca, scanner, {
   function closeSource(host, source) {
     const job = Promise.resolve()
       .then(() => source.close())
-      .catch((error) => orca.log(`Usage Insights: closing ${host} failed: ${shortMessage(error)}`))
+      .catch((error) => orca.log(`Usage Meter: closing ${host} failed: ${shortMessage(error)}`))
       .finally(() => closing.delete(job));
     closing.add(job);
     return job;
@@ -525,7 +525,7 @@ export function startWorker(orca, scanner, {
           return fresh && result.changed === true;
         },
         (error) => {
-          orca.log(`Usage Insights: ${host}: ${shortMessage(error)}`);
+          orca.log(`Usage Meter: ${host}: ${shortMessage(error)}`);
           return false;
         },
       )
@@ -628,10 +628,10 @@ export function startWorker(orca, scanner, {
     try {
       const sent = orca.panels.post(name, payload);
       if (typeof sent?.catch === 'function') {
-        sent.catch((error) => orca.log(`Usage Insights: post ${name} failed: ${error?.message ?? error}`));
+        sent.catch((error) => orca.log(`Usage Meter: post ${name} failed: ${error?.message ?? error}`));
       }
     } catch (error) {
-      orca.log(`Usage Insights: post ${name} failed: ${error?.message ?? error}`);
+      orca.log(`Usage Meter: post ${name} failed: ${error?.message ?? error}`);
     }
   }
 
@@ -647,7 +647,7 @@ export function startWorker(orca, scanner, {
       const report = reportFor(gathered.records, { range: '7d', catalog: await priceBook.catalog() });
       await orca.host.call('statusBar.update', { id: STATUS_ID, ...statusText(report) });
     } catch (error) {
-      orca.log(`Usage Insights: ${error?.message ?? error}`);
+      orca.log(`Usage Meter: ${error?.message ?? error}`);
     }
   }
 
@@ -683,7 +683,7 @@ export function startWorker(orca, scanner, {
   try {
     agentSubscription = orca.events?.on?.('agent.status.changed', onAgentStatus) ?? null;
   } catch (error) {
-    orca.log(`Usage Insights: agent events unavailable: ${error?.message ?? error}`);
+    orca.log(`Usage Meter: agent events unavailable: ${error?.message ?? error}`);
   }
 
   // The next poll is scheduled only after this one settles, so polls never overlap each other.
@@ -725,7 +725,7 @@ export function startWorker(orca, scanner, {
       try {
         await scanner.flush();
       } catch (error) {
-        orca.log(`Usage Insights: cache flush failed: ${error?.message ?? error}`);
+        orca.log(`Usage Meter: cache flush failed: ${error?.message ?? error}`);
       }
       for (const [host, entry] of [...sources]) closeSource(host, entry.source);
       sources.clear();

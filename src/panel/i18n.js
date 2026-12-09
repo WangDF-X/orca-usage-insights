@@ -31,7 +31,7 @@ export const MESSAGES = {
     'chart.hourSuffix': 'h',
     'chart.unknown': 'Unknown',
 
-    'hero.title': 'Usage Insights',
+    'hero.title': 'Usage Meter',
     'hero.global': 'Global usage',
     'dashboard.scope': 'Usage scope',
     'hero.reading': 'Reading local agent usage…',
@@ -406,7 +406,7 @@ export const MESSAGES = {
     'src.summaryWarn': ' · {count} {unit}',
     'src.warnOne': 'warning',
     'src.warnMany': 'warnings',
-    'src.hint': 'Click a folder to leave it out. Add folders or SSH hosts in Settings → Plugins → Usage Insights.',
+    'src.hint': 'Click a folder to leave it out. Add folders or SSH hosts in Settings → Plugins → Usage Meter.',
     'src.scopeFallback': '{err} Showing all usage instead.',
 
     'models.empty': 'No matching models.',
@@ -491,7 +491,7 @@ export const MESSAGES = {
     'chart.hourSuffix': '时',
     'chart.unknown': '未知',
 
-    'hero.title': 'Usage Insights',
+    'hero.title': 'Usage Meter',
     'hero.global': '全局用量',
     'dashboard.scope': '用量范围',
     'hero.reading': '正在读取本地 Agent 用量…',
@@ -866,7 +866,7 @@ export const MESSAGES = {
     'src.summaryWarn': ' · {count} 个{unit}',
     'src.warnOne': '警告',
     'src.warnMany': '警告',
-    'src.hint': '点击文件夹可将其排除。可在「设置 → 插件 → Usage Insights」中添加额外文件夹或 SSH 主机。',
+    'src.hint': '点击文件夹可将其排除。可在「设置 → 插件 → Usage Meter」中添加额外文件夹或 SSH 主机。',
     'src.scopeFallback': '{err} 已改为显示全部用量。',
 
     'models.empty': '没有匹配的模型。',
